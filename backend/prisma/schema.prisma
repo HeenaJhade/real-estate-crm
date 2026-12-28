@@ -1,0 +1,30 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum LeadStage {
+  NEW
+  VISIT_BOOKED
+  NEGOTIATING
+  WON
+  LOST
+}
+
+model Lead {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(150)
+  property  String?   @db.VarChar(255)
+  stage     LeadStage @default(NEW)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([stage, createdAt])
+  @@map("leads")
+}
